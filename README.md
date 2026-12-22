@@ -10,6 +10,7 @@ Every build is on the [Releases](../../releases) page. The current one is the ne
 
 | Release | File | Notes |
 | --- | --- | --- |
+| 1.0.1 | `GoldenFox-1.0.1-arm64.apk` | current, arm64-v8a |
 | 1.0.0 | `GoldenFox-1.0.0-arm64.apk` | first Android build, arm64-v8a |
 
 ## Installing
