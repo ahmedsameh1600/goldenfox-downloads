@@ -1,0 +1,63 @@
+name: GeckoView diagnosis
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'diag/**'
+      - 'ci/**'
+      - '.github/workflows/gecko-diag.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Toolchain
+        run: |
+          set -e
+          mkdir -p sdk/bt sdk/plat
+          curl -sSL -o /tmp/bt.zip https://dl.google.com/android/repository/build-tools_r36_linux.zip
+          unzip -q /tmp/bt.zip -d sdk/bt
+          curl -sSL -o /tmp/plat.zip https://dl.google.com/android/repository/platform-36_r02.zip
+          unzip -q /tmp/plat.zip -d sdk/plat
+          curl -sSL -o /tmp/gv.aar https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-x86_64/162.0.20261218144139/geckoview-x86_64-162.0.20261218144139.aar
+          ls -l /tmp/gv.aar
+
+      - name: Build the diagnosis APK
+        run: SDK=$GITHUB_WORKSPACE/sdk bash diag/build-diag.sh x86_64 /tmp/gv.aar
+
+      - name: Run it on an Android 11 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 1800
+          cores: 4
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash ci/run-diag.sh
+
+      - name: Publish results to the ci-diag branch
+        if: always()
+        run: |
+          git config user.name "gecko-diag-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -B ci-diag
+          git add -f diag-out || true
+          git commit -m "gecko diag run $GITHUB_RUN_ID" || echo "nothing to commit"
+          git push -f origin ci-diag
