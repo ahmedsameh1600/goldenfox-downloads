@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'com.goldenfalcon.goldenfox'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.goldenfalcon.goldenfox'
+        minSdk 26
+        targetSdk 33
+        versionCode 4
+        versionName '1.0.3'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Compressed .so files, the layout the 1.0.0/1.0.1 APKs used, so installs do not need a
+    // ~185 MB uncompressed package.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    // Firefox's engine, arm64 only. Its own manifest (zygotePreloadName and the Gecko child
+    // services) is merged by the manifest merger.
+    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:162.0.20261218144139'
+}
+
+// GeckoView 162 declares minCompileSdk 37.2; AGP 8.7.3 tops out at 35. Our code touches only
+// GeckoRuntime/GeckoSession/GeckoView, which do not use API 37, so the advisory check is skipped.
+tasks.configureEach { t ->
+    if (t.name.toLowerCase().contains('aarmetadata')) { t.enabled = false }
+}

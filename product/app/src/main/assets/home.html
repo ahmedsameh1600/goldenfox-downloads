@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Fox</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0B1F3A; color:#F3EAD7;
+         font-family: system-ui, -apple-system, "Noto Kufi Arabic", "Segoe UI", sans-serif;
+         min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:34px 18px 26px; }
+  img.logo { width:132px; height:132px; }
+  h1 { color:#D4A017; font-size:26px; letter-spacing:2px; margin:14px 0 2px; font-weight:600; }
+  .sub { color:#8FA3BF; font-size:12px; letter-spacing:3px; margin-bottom:26px; }
+  form { width:100%; max-width:520px; display:flex; }
+  input[type=search] { flex:1; padding:14px 16px; border-radius:26px; border:1px solid #24446f;
+      background:#122B4F; color:#F3EAD7; font-size:15px; outline:none; }
+  input[type=search]::placeholder { color:#7F94B3; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-top:34px; width:100%; max-width:520px; }
+  .tile { display:flex; flex-direction:column; align-items:center; gap:8px; text-decoration:none;
+          color:#C9D6E8; font-size:12px; }
+  .tile .dot { width:52px; height:52px; border-radius:16px; background:#122B4F; border:1px solid #24446f;
+          display:flex; align-items:center; justify-content:center; font-size:20px; color:#D4A017; font-weight:700; }
+  .foot { margin-top:auto; padding-top:34px; color:#546A8C; font-size:11px; letter-spacing:1px; }
+</style>
+</head>
+<body>
+  <img class="logo" src="img/fox_emblem_512.png" alt="Golden Fox">
+  <h1>Golden Fox</h1>
+  <div class="sub">متصفح الثعلب الذهبي</div>
+  <form action="https://www.google.com/search" method="get">
+    <input type="search" name="q" placeholder="ابحث في جوجل" autocomplete="off">
+  </form>
+  <div class="tiles">
+    <a class="tile" href="https://www.google.com/"><span class="dot">G</span>جوجل</a>
+    <a class="tile" href="https://www.youtube.com/"><span class="dot">Y</span>يوتيوب</a>
+    <a class="tile" href="https://www.facebook.com/"><span class="dot">f</span>فيسبوك</a>
+    <a class="tile" href="https://web.whatsapp.com/"><span class="dot">W</span>واتساب</a>
+    <a class="tile" href="https://ar.wikipedia.org/"><span class="dot">و</span>ويكيبيديا</a>
+    <a class="tile" href="https://github.com/"><span class="dot" style="font-size:15px">GH</span>جيت هاب</a>
+    <a class="tile" href="https://www.instagram.com/"><span class="dot">I</span>انستجرام</a>
+    <a class="tile" href="https://twitter.com/"><span class="dot">X</span>إكس</a>
+  </div>
+  <div class="foot">GOLDEN FOX</div>
+</body>
+</html>

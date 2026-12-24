@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same dark dialog look as the rest of the app, with the Golden Falcon gold as the
+         accent so the ad-block switch reads gold instead of the platform teal. -->
+    <style name="GfDialogTheme" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#E8C260</item>
+    </style>
+</resources>
+
