@@ -17,6 +17,16 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+
+    // Compress the engine's .so files (the same layout the shipped 1.0.1 APK used). Uncompressed,
+    // the x86_64 libs make a ~185 MB APK, and a streamed install of that size is what killed the
+    // emulator's system_server. Compressed it is ~99 MB and Android extracts at install.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         debug {
             debuggable true
