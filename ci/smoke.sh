@@ -43,6 +43,10 @@ adb shell am start -n com.goldenfalcon.goldenfox/.MainActivity >> smoke-out/inst
 sleep 90
 adb exec-out screencap -p > smoke-out/browser.png 2>&1 || true
 
+# MainActivity is singleTask and reads open_engine only in onCreate, so a plain second start is
+# delivered to the running instance and the engine never opens. Force-stop first for a fresh onCreate.
+adb shell am force-stop com.goldenfalcon.goldenfox >> smoke-out/install.txt 2>&1
+sleep 3
 adb shell am start -n com.goldenfalcon.goldenfox/.MainActivity --ez open_engine true >> smoke-out/install.txt 2>&1
 sleep 240
 adb exec-out screencap -p > smoke-out/engine-240s.png 2>&1 || true
