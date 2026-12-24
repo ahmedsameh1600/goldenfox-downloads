@@ -45,7 +45,7 @@ jobs:
           emulator-boot-timeout: 1800
           cores: 4
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none -memory 4096
           script: bash ci/run-diag.sh
 
       - name: Publish results to the ci-diag branch
