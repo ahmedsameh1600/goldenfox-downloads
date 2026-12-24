@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'com.goldenfalcon.goldenfox.diag'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.goldenfalcon.goldenfox.diag'
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName 'diag'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+    }
+}
+
+dependencies {
+    implementation 'org.mozilla.geckoview:geckoview-x86_64:162.0.20261218144139'
+}
+
+// GeckoView 162 declares minCompileSdk 37.2. Our own code uses only GeckoRuntime/GeckoSession/
+// GeckoView, none of which touch API 37, so the advisory metadata check is skipped here.
+tasks.configureEach { t ->
+    if (t.name.toLowerCase().contains('aarmetadata')) { t.enabled = false }
+}

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'diag/**'
+      - 'diag-gradle/**'
       - 'ci/**'
       - '.github/workflows/gecko-diag.yml'
 
@@ -23,19 +23,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Toolchain
-        run: |
-          set -e
-          mkdir -p sdk/bt sdk/plat
-          curl -sSL -o /tmp/bt.zip https://dl.google.com/android/repository/build-tools_r36_linux.zip
-          unzip -q /tmp/bt.zip -d sdk/bt
-          curl -sSL -o /tmp/plat.zip https://dl.google.com/android/repository/platform-36_r02.zip
-          unzip -q /tmp/plat.zip -d sdk/plat
-          curl -sSL -o /tmp/gv.aar https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-x86_64/162.0.20261218144139/geckoview-x86_64-162.0.20261218144139.aar
-          ls -l /tmp/gv.aar
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Build the diagnosis APK
-        run: SDK=$GITHUB_WORKSPACE/sdk bash diag/build-diag.sh x86_64 /tmp/gv.aar
+      - name: Build the diagnosis APK with Gradle
+        working-directory: diag-gradle
+        run: |
+          gradle --no-daemon assembleDebug
+          ls -l app/build/outputs/apk/debug/
 
       - name: Run it on an Android 11 emulator
         uses: reactivecircus/android-emulator-runner@v2
