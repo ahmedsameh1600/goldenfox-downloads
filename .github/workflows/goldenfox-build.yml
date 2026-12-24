@@ -27,14 +27,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build the release APK (unsigned) and a debug APK for the emulator
+      - name: Build arm64 release (unsigned) and x86_64 debug for the emulator
         working-directory: product
         run: |
-          gradle --no-daemon assembleRelease assembleDebug
-          ls -l app/build/outputs/apk/release/ app/build/outputs/apk/debug/
-          sha256sum app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk
+          gradle --no-daemon assembleArmRelease assembleX86Debug
+          find app/build/outputs/apk -name '*.apk' -exec ls -l {} \;
+          find app/build/outputs/apk -name '*.apk' -exec sha256sum {} \;
 
-      - name: Smoke-test it on an Android 11 emulator
+      - name: Smoke-test the x86_64 build on an Android 11 emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
           ANDROID_I_WANT_MY_TCG: 'yes'
@@ -59,15 +59,13 @@ jobs:
           git commit -m "golden fox smoke run $GITHUB_RUN_ID" || echo "nothing to commit"
           git push -f origin ci-smoke
 
-      - name: Publish the unsigned APK as a release asset
+      - name: Publish the arm64 unsigned APK as a release asset
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.3-android-unsigned
           name: Golden Fox 1.0.3 (versionCode 4) - unsigned, for signing
           body: |
-            Unsigned release build of Golden Fox 1.0.3, package com.goldenfalcon.goldenfox,
-            versionCode 4, arm64 only, Firefox engine (GeckoView 162) in its own process on top of
-            the WebView browser.
-
-            Sign it with the Golden Fox key (certificate 225cb400…) before anyone installs it.
-          files: product/app/build/outputs/apk/release/app-release-unsigned.apk
+            Unsigned arm64 release build of Golden Fox 1.0.3, package com.goldenfalcon.goldenfox,
+            versionCode 4: the WebView browser plus the Firefox engine (GeckoView 162) in its own
+            process. Sign it with the Golden Fox key (certificate 225cb400…) before anyone installs it.
+          files: product/app/build/outputs/apk/arm/release/app-arm-release-unsigned.apk
