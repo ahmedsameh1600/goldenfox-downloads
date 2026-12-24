@@ -12,7 +12,10 @@ export PATH="$JAVA_HOME/bin:$BT:$PATH"
 rm -rf out aarx stage && mkdir -p out/classes out/gen aarx stage/lib/$ABI
 (cd aarx && unzip -q -o "$AAR")
 python3 make_manifest.py aarx/AndroidManifest.xml AndroidManifest.xml com.goldenfalcon.goldenfox.diag
-aapt2 link -o out/base.apk -I "$AJ" --manifest AndroidManifest.xml \
+# GeckoView's engine data (omni.ja) lives in the AAR's assets and must ship inside the APK.
+mkdir -p assets && cp -a aarx/assets/. assets/
+ls -l assets/omni.ja
+aapt2 link -o out/base.apk -I "$AJ" --manifest AndroidManifest.xml -A assets \
   --java out/gen --min-sdk-version 26 --target-sdk-version 33 --version-code 1 --version-name diag
 javac -encoding UTF-8 -source 8 -target 8 -nowarn \
   -bootclasspath "$AJ:$BT/core-lambda-stubs.jar" -classpath "$AJ:aarx/classes.jar" \
