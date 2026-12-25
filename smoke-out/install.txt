@@ -1,0 +1,6 @@
+product/app/build/outputs/apk/x86/debug/app-x86-debug.apk: 1 file pushed, 0 skipped. 3.3 MB/s (113718112 bytes in 32.605s)
+Success
+package:/data/app/~~WbMFYJUQczumUxJStqEsUQ==/com.goldenfalcon.goldenfox-FAl8aUhrEoWl1A6htPy4vw==/base.apk
+install_ok=1
+Starting: Intent { cmp=com.goldenfalcon.goldenfox/.MainActivity }
+Starting: Intent { cmp=com.goldenfalcon.goldenfox/.MainActivity (has extras) }

@@ -1,0 +1,11 @@
+01:13:40.253 [5357] start abi=x86_64 sdk=30
+01:13:40.832 [5357] runtime.create
+01:13:44.232 [5357] runtime ok
+01:13:45.622 [5357] session.open
+01:13:45.874 [5357] session ok
+01:13:47.110 [5357] loadUri
+01:13:47.246 [5357] loadUri sent
+01:14:51.037 [5357] page start about:blank
+01:14:51.174 [5357] page stop ok=true
+01:15:05.409 [5357] page start resource://android/assets/home.html
+01:15:47.040 [5357] page stop ok=true
