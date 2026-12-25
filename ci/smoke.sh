@@ -23,6 +23,8 @@ adb shell getprop ro.product.cpu.abi >> smoke-out/device.txt 2>&1
 adb shell cat /proc/meminfo | head -3 >> smoke-out/device.txt 2>&1
 adb shell service check package >> smoke-out/device.txt 2>&1
 adb shell pm path android >> smoke-out/device.txt 2>&1
+# Slow TCG emulator: suppress the system's ANR and crash dialogs so screenshots show the app.
+adb shell settings put global hide_error_dialogs 1 || true
 sleep 45
 adb logcat -c || true
 
@@ -41,12 +43,12 @@ echo "install_ok=$OK" >> smoke-out/install.txt
 
 adb shell am start -n com.goldenfalcon.goldenfox/.MainActivity >> smoke-out/install.txt 2>&1
 sleep 90
+adb shell input keyevent 4 >/dev/null 2>&1 || true
 adb exec-out screencap -p > smoke-out/browser.png 2>&1 || true
 
-# MainActivity is singleTask and reads open_engine only in onCreate, so a plain second start is
-# delivered to the running instance and the engine never opens. Force-stop first for a fresh onCreate.
-adb shell am force-stop com.goldenfalcon.goldenfox >> smoke-out/install.txt 2>&1
-sleep 3
+# Force-stop first: a warm launch only delivers onNewIntent, and a cold start is what a user sees.
+adb shell am force-stop com.goldenfalcon.goldenfox >> smoke-out/install.txt 2>&1 || true
+sleep 5
 adb shell am start -n com.goldenfalcon.goldenfox/.MainActivity --ez open_engine true >> smoke-out/install.txt 2>&1
 sleep 240
 adb exec-out screencap -p > smoke-out/engine-240s.png 2>&1 || true

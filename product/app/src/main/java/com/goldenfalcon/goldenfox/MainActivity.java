@@ -177,7 +177,10 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        setIntent(i);
         if (i != null && i.getData() != null) newTab(false, i.getData().toString());
+        // A warm launch with --ez open_engine true must still open the engine, not just the browser.
+        if (i != null && i.getBooleanExtra("open_engine", false)) openFirefoxEngine();
     }
 
     TextView barBtn(String s, int sp) {

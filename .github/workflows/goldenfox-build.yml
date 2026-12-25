@@ -62,7 +62,7 @@ jobs:
       - name: Publish the arm64 unsigned APK as a release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3-android-unsigned
+          tag_name: v1.0.3-android-unsigned2
           name: Golden Fox 1.0.3 (versionCode 4) - unsigned, for signing
           body: |
             Unsigned arm64 release build of Golden Fox 1.0.3, package com.goldenfalcon.goldenfox,
